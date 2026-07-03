@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sad Spending Club — You Spend. We Donate.</title>
+  <meta name="description" content="Emotional purchases. Charitable outcomes. For when you were going to spend money anyway.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Gloria+Hallelujah&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ===== header ===== -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <span data-svg="sadFace"></span>
+        <b>Sad Spending Club</b>
+      </a>
+      <nav class="nav">
+        <a href="shop.html">Shop</a>
+        <a href="about.html" class="hide-sm">About</a>
+        <button class="cart-btn" onclick="openDrawer()" aria-label="Open cart">
+          <span data-svg="cart"></span>
+          <span class="cart-count" data-cart-count style="display:none">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== hero ===== -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="mark bob" data-svg="sadFace"></div>
+      <h1>Sad Spending Club</h1>
+      <p class="tagline">You Spend. We Donate.</p>
+      <p class="sub rotator" data-rotator>For when you were going to spend money anyway.</p>
+      <a class="btn green" href="shop.html">Buy the shirt. Fund the cause. Feel marginally better.</a>
+    </div>
+  </section>
+
+  <!-- ===== price comparison ===== -->
+  <section>
+    <div class="wrap">
+      <div class="compare">
+        <h2>$25. About the same as one DoorDash order.</h2>
+        <p class="muted" style="color:#234;">But this one funds <strong data-cause-name>the current cause</strong>.</p>
+        <div class="compare-heads">
+          <span class="left">You could spend $25 on…</span>
+          <span></span>
+          <span class="right">Or…</span>
+        </div>
+
+        <div class="compare-pairs">
+          <div class="compare-pair">
+            <div class="meh">DoorDash. One order. Mostly fees.</div>
+            <div class="vs">vs</div>
+            <div class="good">This shirt + a real donation.</div>
+          </div>
+          <div class="compare-pair">
+            <div class="meh">A random Amazon thing you'd forget by Friday.</div>
+            <div class="vs">vs</div>
+            <div class="good">Something a shelter dog benefited from.</div>
+          </div>
+          <div class="compare-pair">
+            <div class="meh">Eating out alone on a Tuesday.</div>
+            <div class="vs">vs</div>
+            <div class="good">Temporary satisfaction with charitable upside.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== current cause ===== -->
+  <section>
+    <div class="wrap">
+      <div class="cause">
+        <span data-svg="dog"></span>
+        <div>
+          <h2>This month's cause</h2>
+          <h3 data-cause-name>The current cause</h3>
+          <p data-cause-blurb>A good cause that could use the money.</p>
+          <span class="pct"><span data-cause-pct>20%</span> of every purchase goes here.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== shop CTA ===== -->
+  <section class="center">
+    <div class="wrap">
+      <div class="mark bob" data-svg="shirt" style="width:140px;margin:0 auto 8px;"></div>
+      <h2>You were going to spend it anyway.</h2>
+      <p class="sub" style="margin-inline:auto;">Let's at least make it count.</p>
+      <a class="btn pink" href="shop.html">Go to the shop →</a>
+    </div>
+  </section>
+
+  <!-- ===== footer ===== -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="lines">Emotional purchases. Charitable outcomes.</p>
+      <nav class="nav">
+        <a href="shop.html">Shop</a>
+        <a href="about.html">About</a>
+      </nav>
+      <p class="tiny muted">© Sad Spending Club. Financial decisions were made.</p>
+    </div>
+  </footer>
+
+  <!-- ===== cart drawer (shared) ===== -->
+  <div class="scrim" id="cart-scrim" onclick="closeDrawer()"></div>
+  <aside class="drawer" id="cart-drawer" aria-label="Cart">
+    <header>
+      <h3>Your cart</h3>
+      <button class="close-x" onclick="closeDrawer()" aria-label="Close cart">×</button>
+    </header>
+    <div class="items" id="cart-items"></div>
+    <footer id="cart-foot"></footer>
+  </aside>
+
+  <!-- ===== mock checkout modal (shared) ===== -->
+  <div class="modal" id="checkout-modal">
+    <div class="sheet">
+      <span class="mock-badge">demo checkout — no real charge</span>
+      <h2>Almost done.</h2>
+      <p class="muted">A real human somewhere is about to benefit from this.</p>
+      <form onsubmit="placeMockOrder(event)">
+        <div class="field"><label>Email</label><input type="email" required placeholder="you@had.a.day"></div>
+        <div class="field"><label>Name on card</label><input required placeholder="Your name, presumably"></div>
+        <div class="field"><label>Card number</label><input required placeholder="4242 4242 4242 4242" inputmode="numeric"></div>
+        <button class="btn green" type="submit" style="width:100%;justify-content:center;margin-top:10px;">Place the order</button>
+        <button class="btn ghost small" type="button" onclick="closeMockCheckout()" style="width:100%;justify-content:center;margin-top:8px;">Reconsider</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="svg.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

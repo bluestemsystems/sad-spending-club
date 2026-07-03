@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thank you — Sad Spending Club</title>
+  <meta name="description" content="You did a thing. It counts.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Gloria+Hallelujah&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><span data-svg="sadFace"></span><b>Sad Spending Club</b></a>
+      <nav class="nav">
+        <a href="shop.html">Shop</a>
+        <a href="about.html" class="hide-sm">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="thanks-hero">
+    <div class="wrap" style="max-width:620px;">
+      <div class="bob" data-svg="receipt"></div>
+      <h1>Your order has been placed.</h1>
+      <p class="sub" style="margin-inline:auto;">A real human somewhere will receive help because of your questionable decision-making. Thank you.</p>
+      <p class="tagline" style="color:var(--green);font-family:var(--font-accent);">You did a thing. It counts.</p>
+
+      <div class="receipt" id="receipt">
+        <!-- filled in by script; fallback below if no order found -->
+      </div>
+
+      <div style="margin-top:28px;">
+        <a class="btn pink" href="shop.html">Do it again sometime →</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="lines">Emotional purchases. Charitable outcomes.</p>
+      <nav class="nav"><a href="shop.html">Shop</a><a href="about.html">About</a></nav>
+      <p class="tiny muted">© Sad Spending Club. Financial decisions were made.</p>
+    </div>
+  </footer>
+
+  <script src="svg.js"></script>
+  <script src="app.js"></script>
+  <script>
+    (function renderReceipt() {
+      const el = document.getElementById('receipt');
+      let order;
+      try { order = JSON.parse(sessionStorage.getItem('ssc_last_order')); } catch {}
+      if (!order) {
+        el.innerHTML = `<div class="row big"><span>No recent order</span></div>
+          <p class="muted" style="margin:.6em 0 0;">Nothing to show here — but the offer stands.</p>`;
+        return;
+      }
+      const m = n => '$' + Number(n).toFixed(2).replace(/\.00$/, '');
+      const lines = order.items.map(i =>
+        `<div class="row"><span>${i.qty}× ${i.name} (${i.size})</span><span>${m(i.price * i.qty)}</span></div>`
+      ).join('');
+      el.innerHTML = `
+        <div class="row big"><span>Order ${order.orderId}</span><span>${m(order.subtotal)}</span></div>
+        ${lines}
+        <div class="row donation"><span>→ ${order.cause} (${order.pct}%)</span><span>${m(order.donation)}</span></div>
+        <div class="row big"><span>Total</span><span>${m(order.subtotal)}</span></div>`;
+    })();
+  </script>
+</body>
+</html>

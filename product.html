@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emotional Support T-Shirt — Sad Spending Club</title>
+  <meta name="description" content="One shirt. One donation. Temporary satisfaction. Shipping. Does not include inner peace.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Gloria+Hallelujah&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><span data-svg="sadFace"></span><b>Sad Spending Club</b></a>
+      <nav class="nav">
+        <a href="shop.html">Shop</a>
+        <a href="about.html" class="hide-sm">About</a>
+        <button class="cart-btn" onclick="openDrawer()" aria-label="Open cart">
+          <span data-svg="cart"></span>
+          <span class="cart-count" data-cart-count style="display:none">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <section>
+    <div class="wrap">
+      <p><a href="shop.html" class="scribble">← back to the shop</a></p>
+      <div class="product">
+
+        <div class="visual bob"><span data-svg="shirt"></span></div>
+
+        <div>
+          <h1>Emotional Support T-Shirt</h1>
+          <p class="price-big">$25</p>
+          <p class="muted">A shirt for when your brain had a rough Tuesday. Could've been a random Amazon gadget. Instead: this.</p>
+
+          <h3>Includes:</h3>
+          <ul class="list-includes">
+            <li>One shirt</li>
+            <li>One charitable donation</li>
+            <li>Temporary satisfaction</li>
+            <li>Shipping</li>
+          </ul>
+
+          <h3>Does not include:</h3>
+          <ul class="list-excludes">
+            <li>Inner peace</li>
+            <li>Financial literacy</li>
+            <li>Answers</li>
+          </ul>
+
+          <div class="cause-callout">
+            <strong><span data-cause-pct>20%</span> of this purchase goes to <span data-cause-name>the current cause</span>.</strong>
+            <p style="margin:.3em 0 0;">That's $5. Which is real money to them.</p>
+          </div>
+
+          <h3>Size</h3>
+          <div class="sizes" id="size-picker">
+            <button class="size-opt" data-size="S">S</button>
+            <button class="size-opt active" data-size="M">M</button>
+            <button class="size-opt" data-size="L">L</button>
+            <button class="size-opt" data-size="XL">XL</button>
+          </div>
+
+          <button class="btn green" onclick="addCurrent()">Add to cart — $25</button>
+          <p class="tiny muted" style="margin-top:.6em;">You're going to spend $25 because your brain had a rough Tuesday. Let's at least make it count.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="lines">Emotional purchases. Charitable outcomes.</p>
+      <nav class="nav"><a href="shop.html">Shop</a><a href="about.html">About</a></nav>
+      <p class="tiny muted">© Sad Spending Club. Financial decisions were made.</p>
+    </div>
+  </footer>
+
+  <div class="scrim" id="cart-scrim" onclick="closeDrawer()"></div>
+  <aside class="drawer" id="cart-drawer" aria-label="Cart">
+    <header><h3>Your cart</h3><button class="close-x" onclick="closeDrawer()" aria-label="Close cart">×</button></header>
+    <div class="items" id="cart-items"></div>
+    <footer id="cart-foot"></footer>
+  </aside>
+
+  <div class="modal" id="checkout-modal">
+    <div class="sheet">
+      <span class="mock-badge">demo checkout — no real charge</span>
+      <h2>Almost done.</h2>
+      <p class="muted">A real human somewhere is about to benefit from this.</p>
+      <form onsubmit="placeMockOrder(event)">
+        <div class="field"><label>Email</label><input type="email" required placeholder="you@had.a.day"></div>
+        <div class="field"><label>Name on card</label><input required placeholder="Your name, presumably"></div>
+        <div class="field"><label>Card number</label><input required placeholder="4242 4242 4242 4242" inputmode="numeric"></div>
+        <button class="btn green" type="submit" style="width:100%;justify-content:center;margin-top:10px;">Place the order</button>
+        <button class="btn ghost small" type="button" onclick="closeMockCheckout()" style="width:100%;justify-content:center;margin-top:8px;">Reconsider</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="svg.js"></script>
+  <script src="app.js"></script>
+  <script>
+    // size picker + add-to-cart for this single product
+    let currentSize = 'M';
+    document.getElementById('size-picker').addEventListener('click', e => {
+      const btn = e.target.closest('.size-opt');
+      if (!btn) return;
+      document.querySelectorAll('.size-opt').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentSize = btn.dataset.size;
+    });
+    function addCurrent() { addToCart('emotional-support-tee', currentSize, 1); }
+  </script>
+</body>
+</html>
